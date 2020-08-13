@@ -5,11 +5,11 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 ## Api
 Авторизация <br/>
 `post api/auth/authenticate`  <br/>
-`body {login:string,password:string}`
+`body {"login":string,"password":string}`
 
 Регистрация  <br/>
 `post api/auth/registration`  <br/>
-`body {firstName:string,lastName:string,login:string,email:string,password:string}`
+`body {"firstName":string,"lastName":string,"login":string,"email":string,"password":string}`
 
 Список пользователей (доступно администратору) <br/>
 `get api/users`
