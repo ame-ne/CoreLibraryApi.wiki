@@ -11,6 +11,12 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `post api/auth/registration`  <br/>
 `body {firstName:string,lastName:string,login:string,email:string,password:string}`
 
+Список пользователей (доступно администратору) <br/>
+`get api/users`
+
+Получить пользователя по id (доступно администратору) <br/>
+`get api/users/{id:int}`
+
 ***
 
 ### Книги
@@ -18,10 +24,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/books`
 
 По id <br/>
-`get api/books/int`
+`get api/books/{id:int}`
 
 Удаление <br/>
-`delete api/books/int` <br/>
+`delete api/books/{id:int}` <br/>
 Доступно ролям Administrator, Storekeeper
 
 Создание <br/>
@@ -41,10 +47,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/authors`
 
 По id <br/>
-`get api/authors/int`
+`get api/authors/{id:int}`
 
 Удаление <br/>
-`delete api/authors/int` <br/>
+`delete api/authors/{id:int}` <br/>
 Доступно ролям Administrator, Storekeeper
 
 Создание <br/>
@@ -63,10 +69,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/genres`
 
 По id <br/>
-`get api/genres/int`
+`get api/genres/{id:int}`
 
 Удаление <br/>
-`delete api/genres/int` <br/>
+`delete api/genres/{id:int}` <br/>
 Доступно ролям Administrator, Storekeeper
 
 Создание <br/>
@@ -81,23 +87,43 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 
 ***
 ### Заказы
-Список
-get api/orders/list
+Список (все заказы) <br/>
+`get api/orders/list` <br/>
+Доступно ролям Administrator,Librarian <br/>
 
-По id
-get api/orders/int
+По id <br/>
+`get api/orders/{id:int}` <br/>
+Доступно ролям Administrator,Librarian
 
-Создать заказ
-place-orders
+Одобрить заказы <br/>
+`post api/orders/add-orders` <br/>
+`body [orderId:int]` <br/>
+Доступно ролям Administrator,Librarian
 
-Посмотреть свои заказы
-user-orders/{userId}
+Создать заказы <br/>
+`post api/orders/place-orders` <br/>
+`body [{"bookId":int,"userId":int}]` <br/>
 
-Вернуть книги
-return-orders/{userId}
+Посмотреть свои заказы <br/>
+`get user-orders/{userId:int}`
 
-Оформить возвраты
-close-orders
+Вернуть книги <br/>
+`post return-orders/{userId:int}` <br/>
+`body [orderId:int]` <br/> 
 
-Продлить
-extend-orders
+Оформить возвраты <br/>
+`post api/orders/close-orders` <br/>
+`body [orderId:int]` <br/> 
+Доступно ролям Administrator,Librarian
+
+Продлить <br/>
+`post api/orders/extend-orders` <br/>
+`body [orderId:int]` <br/>
+Доступно ролям Administrator,Librarian
+
+Процесс:
+1. Заказы создаются в статусе "Ожидает подтверждения" (place-orders)
+1. Библиотекарь переводит заказы в статус "Одобрен" (add-orders)
+1. Библиотекарь может продлить дату возврата заказов (extend-orders)
+1. Пользователь переводит заказы в статус "Возврат" (return-orders)
+1. Библиотекарь удаляет заказы в статусе "Возврат" (close-orders)
