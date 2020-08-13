@@ -127,3 +127,13 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 1. Библиотекарь может продлить дату возврата заказов (extend-orders)
 1. Пользователь переводит заказы в статус "Возврат" (return-orders)
 1. Библиотекарь удаляет заказы в статусе "Возврат" (close-orders)
+
+***
+### Вложения
+Получить Blob <br/>
+`get api/attachments/{id:int}`
+
+Загрузить Blob <br/>
+`post api/attachments/upload` <br/>
+`form-data 'file':File` <br/>
+Доступно ролям Administrator, Storekeeper
