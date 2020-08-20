@@ -15,7 +15,7 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/users`
 
 Получить пользователя по id (доступно администратору) <br/>
-`get api/users/{id:int}`
+`get api/users/id:int`
 
 ***
 
@@ -24,10 +24,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/books`
 
 По id <br/>
-`get api/books/{id:int}`
+`get api/books/id:int`
 
 Удаление <br/>
-`delete api/books/{id:int}` <br/>
+`delete api/books/id:int` <br/>
 Доступно ролям Administrator, Storekeeper
 
 Создание <br/>
@@ -47,10 +47,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/authors`
 
 По id <br/>
-`get api/authors/{id:int}`
+`get api/authors/id:int`
 
 Удаление <br/>
-`delete api/authors/{id:int}` <br/>
+`delete api/authors/id:int` <br/>
 Доступно ролям Administrator, Storekeeper
 
 Создание <br/>
@@ -69,10 +69,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `get api/genres`
 
 По id <br/>
-`get api/genres/{id:int}`
+`get api/genres/id:int`
 
 Удаление <br/>
-`delete api/genres/{id:int}` <br/>
+`delete api/genres/id:int` <br/>
 Доступно ролям Administrator, Storekeeper
 
 Создание <br/>
@@ -92,7 +92,7 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 Доступно ролям Administrator,Librarian <br/>
 
 По id <br/>
-`get api/orders/{id:int}` <br/>
+`get api/orders/id:int` <br/>
 Доступно ролям Administrator,Librarian
 
 Одобрить заказы <br/>
@@ -105,10 +105,10 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 `body [{"bookId":int,"userId":int}]` <br/>
 
 Посмотреть свои заказы <br/>
-`get user-orders/{userId:int}`
+`get api/orders/user-orders/userId:int`
 
 Вернуть книги <br/>
-`post return-orders/{userId:int}` <br/>
+`post api/orders/return-orders/userId:int` <br/>
 `body [orderId:int]` <br/> 
 
 Оформить возвраты <br/>
@@ -131,7 +131,7 @@ admin(Administrator = Администратор), librarian(Librarian = Биб�
 ***
 ### Вложения
 Получить Blob <br/>
-`get api/attachments/{id:int}`
+`get api/attachments/id:int`
 
 Загрузить Blob <br/>
 `post api/attachments/upload` <br/>
